@@ -1,13 +1,15 @@
+# Runs every check on GitHub for each pull request and each push to main.
 name: ci
-on: [pull_request, push]
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
 jobs:
-  service:
+  check:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        service: [api, ui, client, worker]
     steps:
       - uses: actions/checkout@v4
-      # Add toolchain setup per service, e.g. actions/setup-node, actions/setup-go, actions/setup-python
-      - run: make -C services/${{ matrix.service }} setup lint test build
+      # Add language versions here if needed, e.g. actions/setup-node, setup-go, setup-python
+      - run: make setup gen lint test build

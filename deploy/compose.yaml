@@ -1,3 +1,4 @@
+# Local stack, started by `make up`. Each service here needs a Dockerfile in its folder.
 services:
   api:
     build: ../services/api
