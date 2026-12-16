@@ -25,7 +25,8 @@ If `{{...}}` placeholders or `TODO` Makefile targets remain in a file you need, 
 
 ## Adding a service
 Copy the closest folder in `services/`, replace the old name inside it, then update
-`deploy/compose.yaml` (plus a `Dockerfile`) and `docs/architecture.md`. CI finds it automatically.
+`deploy/compose.yaml` (plus a `Dockerfile`) and `docs/architecture.md`. CI finds it automatically,
+unless `.gitlab-ci.yml` has one job per service: then add a job.
 
 ## Ask first
 New dependency, breaking contract change, auth or security change, new service.

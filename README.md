@@ -53,8 +53,20 @@ Claude asks a few questions, shows a plan, and fills everything in after you agr
 3. In each service's `Makefile`, replace the `TODO` lines with real commands.
 4. Search the project for `{{` and fill in each placeholder.
 5. Add a `Dockerfile` to each service listed in `deploy/compose.yaml`.
+6. Set up the automatic checks, as described in the next step.
 
-### 4. Check that it works
+### 4. Choose GitHub or GitLab
+
+Both run the same checks automatically. Keep the one you use and delete the other:
+
+| You use | Keep | Delete |
+|---|---|---|
+| GitHub | `.github/` | `.gitlab-ci.yml` |
+| GitLab | `.gitlab-ci.yml` | `.github/` |
+
+On GitLab, also set `image:` in `.gitlab-ci.yml` to match your language, such as `python:3.13`. If your services use different languages, follow the example in that file.
+
+### 5. Check that it works
 
 ```bash
 make setup gen lint test build
@@ -79,6 +91,7 @@ git commit -m "chore: set up project"
 ├── docs/               How the system works and why
 ├── deploy/             Starts all services together in Docker
 ├── .github/workflows/  Runs the checks on GitHub
+├── .gitlab-ci.yml      Runs the checks on GitLab
 ├── .claude/            Claude Code settings and the /setup-project command
 ├── AGENTS.md           Rules for AI assistants, and useful for people too
 ├── CLAUDE.md           Points Claude Code to AGENTS.md
@@ -110,7 +123,7 @@ Add `SVC=name` to work on one service: `make test SVC=api`.
 2. **Describe the task** to the AI, or write the code yourself.
 3. **Check it:** `make lint test build`
 4. **Read the changes:** `git diff`. Ask the AI to explain anything you don't understand.
-5. **Commit and open a pull request.** GitHub runs the same checks again.
+5. **Commit and open a pull request** (GitLab calls it a merge request). GitHub or GitLab runs the same checks again.
 
 If the API changes, edit `contracts/openapi.yaml` first and the code second. That way all services agree on the same API.
 
@@ -152,7 +165,7 @@ cp -r services/api services/payments
 2. To run it in Docker, add a `Dockerfile` and an entry in `deploy/compose.yaml`.
 3. Add it to `docs/architecture.md`.
 
-`make` and the GitHub checks find the new folder automatically.
+`make` and the automatic checks find the new folder by themselves. The exception is GitLab with one job per service: add a job for the new one in `.gitlab-ci.yml`.
 
 ## Common problems
 

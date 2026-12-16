@@ -1,4 +1,5 @@
 # Runs every check on GitHub for each pull request and each push to main.
+# Using GitLab instead? Delete the .github/ folder. Using GitHub? Delete .gitlab-ci.yml.
 name: ci
 on:
   pull_request:
