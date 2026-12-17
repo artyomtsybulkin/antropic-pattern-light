@@ -4,10 +4,10 @@
 
 This project is built from a small template for services developed together with an AI assistant such as Claude Code. The template contains no application code. It gives you:
 
-- **a place for everything**, so people and AI know where to look;
-- **one set of commands** that works the same for every programming language;
-- **written rules** that the AI reads by itself, so you don't repeat them in every prompt;
-- **automatic checks**, so mistakes are caught whoever wrote the code.
+- a place for everything, so people and AI know where to look;
+- one set of commands that works the same for every programming language;
+- written rules that the AI reads by itself, so you don't repeat them in every prompt;
+- automatic checks, so mistakes are caught whoever wrote the code.
 
 ## First-time setup
 
@@ -24,7 +24,7 @@ Delete this section when you are done.
 
 You also need the language you plan to use, such as Node.js, Python or Go.
 
-On Windows, run the commands below in **Git Bash**, which comes with Git. Open a new window after installing the tools.
+On Windows, run the commands below in Git Bash, which comes with Git. Open a new window after installing the tools.
 
 ### 2. Copy the template
 
@@ -38,7 +38,7 @@ cp .env.example .env
 
 ### 3. Make it yours
 
-**With Claude Code:** run `claude` in the project folder, then type:
+With Claude Code: run `claude` in the project folder, then type:
 
 ```text
 /setup-project An online shop. The API is in Python, the website in React.
@@ -46,7 +46,7 @@ cp .env.example .env
 
 Claude asks a few questions, shows a plan, and fills everything in after you agree.
 
-**By hand:**
+By hand:
 
 1. Delete the folders in `services/` that you don't need. Remove them from `deploy/compose.yaml` and `docs/architecture.md` too.
 2. Put your code in the remaining folders.
@@ -72,7 +72,7 @@ On GitLab, also set `image:` in `.gitlab-ci.yml` to match your language, such as
 make setup gen lint test build
 ```
 
-**In a fresh copy this fails with a `TODO` message. That is intentional:** a check that isn't set up yet must not look like a passing one. Once it succeeds, save your work:
+In a fresh copy this fails with a `TODO` message. That is intentional: a check that isn't set up yet must not look like a passing one. Once it succeeds, save your work:
 
 ```bash
 git add .
@@ -119,17 +119,17 @@ Add `SVC=name` to work on one service: `make test SVC=api`.
 
 ## Everyday work
 
-1. **Create a branch:** `git switch -c add-orders`
-2. **Describe the task** to the AI, or write the code yourself.
-3. **Check it:** `make lint test build`
-4. **Read the changes:** `git diff`. Ask the AI to explain anything you don't understand.
-5. **Commit and open a pull request** (GitLab calls it a merge request). GitHub or GitLab runs the same checks again.
+1. Create a branch: `git switch -c add-orders`
+2. Describe the task to the AI, or write the code yourself.
+3. Check it: `make lint test build`
+4. Read the changes: `git diff`. Ask the AI to explain anything you don't understand.
+5. Commit and open a pull request (GitLab calls it a merge request). GitHub or GitLab runs the same checks again.
 
 If the API changes, edit `contracts/openapi.yaml` first and the code second. That way all services agree on the same API.
 
 ### Writing good prompts
 
-Say **what** you want, **where**, and **how to tell that it works**.
+Say what you want, where, and how to tell that it works.
 
 | Instead of | Write |
 |---|---|
@@ -142,8 +142,8 @@ Say **what** you want, **where**, and **how to tell that it works**.
 
 ## How the AI knows your rules
 
-- **At the start**, Claude Code reads `CLAUDE.md`. Its only line, `@AGENTS.md`, means "read that file too".
-- **When it works in a service**, it also reads that service's `CLAUDE.md` and `AGENTS.md`.
+- At the start, Claude Code reads `CLAUDE.md`. Its only line, `@AGENTS.md`, means "read that file too".
+- When it works in a service, it also reads that service's `CLAUDE.md` and `AGENTS.md`.
 
 The rules live in `AGENTS.md` because many other AI tools read that file name as well. Keep every `CLAUDE.md`: without it, Claude Code can miss the rules beside it.
 
